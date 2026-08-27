@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>West Central High School Signage</title>
+  <style>
+    :root {
+      --wc-red: #b71c1c;
+      --wc-red-dark: #8f1111;
+      --wc-red-deep: #6f0d0d;
+      --white: #ffffff;
+      --soft: #f3f4f6;
+      --muted: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #000;
+      color: var(--white);
+    }
+    .page {
+      width: 100vw;
+      height: 100vh;
+      display: grid;
+      grid-template-rows: 1fr 30vh;
+      background: linear-gradient(180deg, var(--wc-red-dark) 0%, var(--wc-red) 55%, var(--wc-red-deep) 100%);
+    }
+    .slides-wrap {
+      padding: 1.6vh 1.4vw 1.2vh;
+      background: linear-gradient(180deg, var(--wc-red-dark) 0%, var(--wc-red) 100%);
+    }
+    .slides-card {
+      width: 100%;
+      height: 100%;
+      background: white;
+      border: 2px solid rgba(0,0,0,.55);
+      box-shadow: 0 10px 24px rgba(0,0,0,.38);
+      overflow: hidden;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .bottom {
+      display: grid;
+      grid-template-columns: 1.2fr 1.25fr .85fr 1.15fr;
+      align-items: center;
+      border-top: 2px solid rgba(255,255,255,.9);
+      background: linear-gradient(180deg, #c91f1f 0%, var(--wc-red) 52%, var(--wc-red-dark) 100%);
+      padding: 1.2vh 1.5vw;
+      gap: 0;
+    }
+    .section {
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 1.4vw;
+    }
+    .section:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 12%;
+      bottom: 12%;
+      width: 1px;
+      background: rgba(255,255,255,.72);
+    }
+    .clock-box {
+      flex-direction: column;
+      text-align: center;
+    }
+    .time-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: .4vw;
+      white-space: nowrap;
+    }
+    .clock-icon {
+      width: 4.2vw;
+      height: 4.2vw;
+      border: .32vw solid #fff;
+      border-radius: 50%;
+      margin-right: 1vw;
+      position: relative;
+      flex: 0 0 auto;
+    }
+    .clock-icon::before {
+      content: "";
+      position: absolute;
+      left: 50%; top: 50%;
+      width: .24vw; height: 1.1vw;
+      background: #fff;
+      transform: translate(-50%, -95%);
+      border-radius: 3px;
+    }
+    .clock-icon::after {
+      content: "";
+      position: absolute;
+      left: 50%; top: 50%;
+      width: 1.05vw; height: .24vw;
+      background: #fff;
+      transform-origin: left center;
+      transform: translate(0, -50%) rotate(32deg);
+      border-radius: 3px;
+    }
+    #time {
+      font-size: clamp(44px, 5.2vw, 100px);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: .02em;
+    }
+    #ampm {
+      font-size: clamp(24px, 2.2vw, 48px);
+      font-weight: 700;
+    }
+    #date {
+      margin-top: 1.2vh;
+      font-size: clamp(20px, 2vw, 42px);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .weather-main {
+      gap: 1.2vw;
+      justify-content: center;
+    }
+    .weather-icon {
+      font-size: clamp(56px, 5.4vw, 108px);
+      line-height: 1;
+      filter: drop-shadow(0 2px 0 rgba(0,0,0,.15));
+    }
+    .weather-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    #temp {
+      font-size: clamp(52px, 5.3vw, 104px);
+      font-weight: 700;
+      line-height: .95;
+    }
+    #condition {
+      margin-top: .8vh;
+      font-size: clamp(20px, 1.8vw, 36px);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .highlow {
+      flex-direction: column;
+      justify-content: center;
+      gap: .8vh;
+      text-align: center;
+    }
+    .hl-label {
+      font-size: clamp(18px, 1.5vw, 30px);
+      font-weight: 700;
+    }
+    .hl-value {
+      font-size: clamp(28px, 2.5vw, 52px);
+      font-weight: 700;
+      line-height: 1;
+    }
+    .hl-rule {
+      width: 65%;
+      height: 1px;
+      background: rgba(255,255,255,.72);
+      margin: .6vh 0;
+    }
+    .forecast {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+    }
+    .day {
+      text-align: center;
+      position: relative;
+      padding: 0 .6vw;
+    }
+    .day:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 20%;
+      bottom: 20%;
+      width: 1px;
+      background: rgba(255,255,255,.28);
+    }
+    .day-name {
+      font-size: clamp(18px, 1.5vw, 30px);
+      font-weight: 700;
+      margin-bottom: .55vh;
+    }
+    .day-icon {
+      font-size: clamp(34px, 3vw, 62px);
+      line-height: 1;
+      margin-bottom: .5vh;
+    }
+    .day-hi {
+      font-size: clamp(23px, 2vw, 42px);
+      font-weight: 700;
+    }
+    .day-lo {
+      font-size: clamp(18px, 1.45vw, 30px);
+      margin-top: .2vh;
+      font-weight: 700;
+    }
+    .status {
+      position: fixed;
+      left: 12px;
+      top: 8px;
+      font-size: 12px;
+      color: rgba(255,255,255,.8);
+      z-index: 5;
+      pointer-events: none;
+    }
+    @media (max-aspect-ratio: 4/3) {
+      .bottom { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+      .section::after { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="slides-wrap">
+      <div class="slides-card">
+        <iframe
+          src="https://docs.google.com/presentation/d/e/2PACX-1vRvG4gAJn19VVOLdQ9AWRetLlpTd4s9sz3997YWkXaXEEl1WSWOSBMKqOQM3XkChmSAVqaUmOLPoW35/embed?start=true&loop=true&delayms=10000&rm=minimal"
+          allowfullscreen="true"
+          mozallowfullscreen="true"
+          webkitallowfullscreen="true">
+        </iframe>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <section class="section clock-box">
+        <div class="time-line">
+          <div class="clock-icon" aria-hidden="true"></div>
+          <span id="time">--:--</span><span id="ampm">--</span>
+        </div>
+        <div id="date">Loading date...</div>
+      </section>
+
+      <section class="section weather-main">
+        <div id="weatherIcon" class="weather-icon">☀️</div>
+        <div class="weather-text">
+          <div id="temp">--°F</div>
+          <div id="condition">Loading weather...</div>
+        </div>
+      </section>
+
+      <section class="section highlow">
+        <div class="hl-label">HIGH</div>
+        <div id="high" class="hl-value">--°</div>
+        <div class="hl-rule"></div>
+        <div class="hl-label">LOW</div>
+        <div id="low" class="hl-value">--°</div>
+      </section>
+
+      <section class="section">
+        <div id="forecast" class="forecast"></div>
+      </section>
+    </div>
+  </div>
+
+  <div id="status" class="status"></div>
+
+  <script>
+    const LAT = 40.9856;
+    const LON = -86.8792;
+    const TZ = 'America/Indiana/Knox';
+
+    const weatherMap = {
+      0: ['Clear', '☀️'],
+      1: ['Mainly Clear', '🌤️'],
+      2: ['Partly Cloudy', '⛅'],
+      3: ['Overcast', '☁️'],
+      45: ['Fog', '🌫️'], 48: ['Fog', '🌫️'],
+      51: ['Light Drizzle', '🌦️'], 53: ['Drizzle', '🌦️'], 55: ['Heavy Drizzle', '🌧️'],
+      56: ['Freezing Drizzle', '🌧️'], 57: ['Freezing Drizzle', '🌧️'],
+      61: ['Light Rain', '🌦️'], 63: ['Rain', '🌧️'], 65: ['Heavy Rain', '🌧️'],
+      66: ['Freezing Rain', '🌧️'], 67: ['Freezing Rain', '🌧️'],
+      71: ['Light Snow', '🌨️'], 73: ['Snow', '❄️'], 75: ['Heavy Snow', '❄️'], 77: ['Snow Grains', '❄️'],
+      80: ['Rain Showers', '🌦️'], 81: ['Rain Showers', '🌧️'], 82: ['Heavy Showers', '🌧️'],
+      85: ['Snow Showers', '🌨️'], 86: ['Heavy Snow Showers', '🌨️'],
+      95: ['Thunderstorms', '⛈️'], 96: ['Thunderstorms', '⛈️'], 99: ['Severe Thunderstorms', '⛈️']
+    };
+
+    function updateClock() {
+      const now = new Date();
+      const timeParts = new Intl.DateTimeFormat('en-US', {
+        timeZone: TZ, hour: 'numeric', minute: '2-digit', hour12: true
+      }).formatToParts(now);
+      const hour = timeParts.find(p => p.type === 'hour')?.value || '';
+      const minute = timeParts.find(p => p.type === 'minute')?.value || '';
+      const dayPeriod = timeParts.find(p => p.type === 'dayPeriod')?.value || '';
+      document.getElementById('time').textContent = `${hour}:${minute}`;
+      document.getElementById('ampm').textContent = dayPeriod;
+      document.getElementById('date').textContent = new Intl.DateTimeFormat('en-US', {
+        timeZone: TZ, weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
+      }).format(now);
+    }
+
+    function weatherInfo(code) {
+      return weatherMap[code] || ['Current Conditions', '🌤️'];
+    }
+
+    async function updateWeather() {
+      const status = document.getElementById('status');
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&temperature_unit=fahrenheit&timezone=${encodeURIComponent(TZ)}&forecast_days=4`;
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`Weather request failed: ${res.status}`);
+        const data = await res.json();
+
+        const currentCode = data.current.weather_code;
+        const [condition, icon] = weatherInfo(currentCode);
+        document.getElementById('temp').textContent = `${Math.round(data.current.temperature_2m)}°F`;
+        document.getElementById('condition').textContent = condition;
+        document.getElementById('weatherIcon').textContent = icon;
+        document.getElementById('high').textContent = `${Math.round(data.daily.temperature_2m_max[0])}°`;
+        document.getElementById('low').textContent = `${Math.round(data.daily.temperature_2m_min[0])}°`;
+
+        const forecastEl = document.getElementById('forecast');
+        forecastEl.innerHTML = '';
+        for (let i = 1; i <= 3; i++) {
+          const d = new Date(`${data.daily.time[i]}T12:00:00`);
+          const name = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: TZ }).format(d).toUpperCase();
+          const [, dIcon] = weatherInfo(data.daily.weather_code[i]);
+          const hi = Math.round(data.daily.temperature_2m_max[i]);
+          const lo = Math.round(data.daily.temperature_2m_min[i]);
+          forecastEl.insertAdjacentHTML('beforeend', `
+            <div class="day">
+              <div class="day-name">${name}</div>
+              <div class="day-icon">${dIcon}</div>
+              <div class="day-hi">${hi}°</div>
+              <div class="day-lo">${lo}°</div>
+            </div>`);
+        }
+        status.textContent = '';
+      } catch (err) {
+        status.textContent = 'Weather temporarily unavailable';
+        console.error(err);
+      }
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+    updateWeather();
+    setInterval(updateWeather, 10 * 60 * 1000);
+
+    // Periodically refresh the entire page to keep long-running kiosk sessions healthy.
+    setTimeout(() => location.reload(), 6 * 60 * 60 * 1000);
+  </script>
+</body>
+</html>
